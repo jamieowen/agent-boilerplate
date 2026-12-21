@@ -1,0 +1,16 @@
+{
+  "name": "agent-boilerplate",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "engines": { "node": ">=22.5" },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "storybook": "turbo run dev --filter=storybook"
+  },
+  "devDependencies": {
+    "turbo": "^2.11.17",
+    "typescript": "^7.1.2"
+  }
+}

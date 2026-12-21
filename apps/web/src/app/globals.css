@@ -1,0 +1,6 @@
+html, body { margin: 0; height: 100%; font-family: system-ui, sans-serif; }
+.layout { display: grid; grid-template-columns: 1fr 280px; height: 100vh; }
+.draft { border-left: 1px solid #e5e5e5; padding: 16px; overflow: auto; }
+.draft dt { font-size: 12px; text-transform: uppercase; color: #888; }
+.draft dd { margin: 0 0 12px; }
+.muted { color: #888; }
