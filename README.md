@@ -25,12 +25,15 @@ Other commands: `pnpm build`, `pnpm typecheck`, `pnpm storybook` (Storybook only
 
 ```
 apps/web             Next.js: chat UI, CopilotKit runtime route and the ADK agent (the only server)
-  src/agent/           the agent, its backend tools, session service choice, mock model
+  src/agent/           the agent, its tools, session service, history restore, mock model
+  src/app/api/         copilotkit (agent runtime) and sessions (list, delete) routes
+  src/sessions/        hooks for the sessions sidebar and the open thread
   src/tool-ui/         hooks that connect @repo/ui cards to CopilotKit
 apps/storybook       Storybook (React + Vite), published to GitHub Pages; config only
 packages/ui          shared React UI, stories next to each component
   src/cards/           tool-call cards: interactive, props-driven, no CopilotKit imports
   src/artifacts/       artifact components + registry: static and self-contained
+  src/sessions/        sessions sidebar list
   src/fixtures/        example props for stories (and later render previews)
 packages/schemas     zod schemas shared by tools, cards and artifacts
 packages/tsconfig    shared TypeScript configs
@@ -61,6 +64,28 @@ and Storybook's Vite build handles them directly.
 - **Artifacts.** `create_artifact` validates the whole draft and returns
   `{component, props}`. The chat looks the component up in the registry,
   validates the props again, and renders it.
+
+## Saved chats
+
+The left sidebar lists saved chats, newest first. Each chat is one CopilotKit
+thread and one ADK session with the same ID, and the open one is kept in the URL
+(`?thread=…`), so a reload reopens it.
+
+- **List and delete:** `/api/sessions` calls ADK's `listSessions` and
+  `deleteSession`. Titles come from a `title` key in session state, set from the
+  first user message by a `beforeAgentCallback`.
+- **Reopening:** CopilotKit's `InMemoryAgentRunner` only remembers threads seen
+  since the server started. `AdkSessionRunner` (`src/agent/runner.ts`) falls back
+  to the saved ADK session for any other thread. It rebuilds the AG-UI messages
+  and UI state (`src/agent/history.ts`) and sends them as snapshots when the chat
+  connects.
+- **No duplicate history:** restored messages reuse the IDs the AG-UI bridge
+  already knows (the browser's own message IDs, ADK event IDs for model output,
+  `<eventId>:<toolCallId>` for tool results). So the next turn on a restored
+  chat doesn't replay history into ADK.
+
+ADK's session event history is the single record of each chat; the UI's copy
+is rebuilt from it when needed.
 
 ## What ADK provides, and what it doesn't
 

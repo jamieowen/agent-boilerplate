@@ -1,8 +1,18 @@
-import { LlmAgent } from "@google/adk";
+import { type Context, LlmAgent } from "@google/adk";
 import { MockLlm } from "./mock-model";
 import { createArtifact, setField } from "./tools";
 
 const modelName = process.env.ADK_MODEL ?? "gemini-2.5-flash";
+
+export const TITLE_KEY = "title";
+
+/** Names a new session after the user's first message, for the sessions list. */
+function setTitle(context: Context) {
+  if (context.state.get(TITLE_KEY)) return undefined;
+  const text = context.userContent?.parts?.map((p) => p.text ?? "").join(" ").trim();
+  if (text) context.state.set(TITLE_KEY, text.length > 60 ? `${text.slice(0, 57)}…` : text);
+  return undefined;
+}
 
 export const rootAgent = new LlmAgent({
   name: "poster_assistant",
@@ -20,4 +30,5 @@ Current draft: {draft?}
 - When every field is set, call create_artifact with component "poster".
   If it reports missing fields, ask for them.`,
   tools: [setField, createArtifact],
+  beforeAgentCallback: setTitle,
 });

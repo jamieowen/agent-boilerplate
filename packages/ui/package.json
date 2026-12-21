@@ -6,7 +6,8 @@
   "exports": {
     "./cards": "./src/cards/index.ts",
     "./artifacts": "./src/artifacts/index.ts",
-    "./styles.css": "./src/styles.css"
+    "./styles.css": "./src/styles.css",
+    "./sessions": "./src/sessions/index.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"
