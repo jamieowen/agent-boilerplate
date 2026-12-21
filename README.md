@@ -1,7 +1,8 @@
 # agent-boilerplate
 
 A lean TypeScript starter for agents with custom tool-call UIs:
-Google ADK for the agent, CopilotKit over AG-UI for the chat, one Next.js app.
+Google ADK for the agent, CopilotKit over AG-UI for the chat, in a
+pnpm + Turborepo monorepo with a Storybook for the UI.
 
 The example agent helps design an event poster. It asks questions with a
 clickable card, saves the answers into a typed draft, and renders the finished
@@ -11,25 +12,42 @@ poster as a React component in the chat.
 
 ```bash
 pnpm install
-cp .env.example .env.local   # add GOOGLE_GENAI_API_KEY, or set ADK_MODEL=mock
-pnpm dev                     # http://localhost:3000
+cp apps/web/.env.example apps/web/.env.local   # add GOOGLE_GENAI_API_KEY, or set ADK_MODEL=mock
+pnpm dev                                       # web on :3000, Storybook on :6006
 ```
 
 `ADK_MODEL=mock` swaps Gemini for a scripted model that walks the whole flow,
 so the UI can be worked on without an API key.
 
+Other commands: `pnpm build`, `pnpm typecheck`, `pnpm storybook` (Storybook only).
+
 ## Layout
 
 ```
-src/app/api/copilotkit/route.ts  CopilotKit runtime + ADK agent (the only server)
-src/agent/agent.ts               the ADK agent and its instruction
-src/agent/tools.ts               backend tools: set_field, create_artifact
-src/agent/sessions.ts            picks an ADK session service from SESSION_URI
-src/agent/mock-model.ts          scripted model for ADK_MODEL=mock
-src/cards/                       tool-call UIs: ask_choice card, artifact renderer
-src/components/                  artifact components and their registry
-src/schemas/                     zod schemas shared by tools and components
+apps/web             Next.js: chat UI, CopilotKit runtime route and the ADK agent (the only server)
+  src/agent/           the agent, its backend tools, session service choice, mock model
+  src/tool-ui/         hooks that connect @repo/ui cards to CopilotKit
+apps/storybook       Storybook (React + Vite), published to GitHub Pages; config only
+packages/ui          shared React UI, stories next to each component
+  src/cards/           tool-call cards: interactive, props-driven, no CopilotKit imports
+  src/artifacts/       artifact components + registry: static and self-contained
+  src/fixtures/        example props for stories (and later render previews)
+packages/schemas     zod schemas shared by tools, cards and artifacts
+packages/tsconfig    shared TypeScript configs
 ```
+
+Packages ship TypeScript source; Next.js transpiles them (`transpilePackages`)
+and Storybook's Vite build handles them directly.
+
+### Rules for `packages/ui`
+
+- **Cards** take plain props (`status`, `onRespond`, …). The CopilotKit wiring
+  (`useHumanInTheLoop`, `useRenderTool`) lives in `apps/web/src/tool-ui`, so
+  every card state can be shown in Storybook without a running agent.
+- **Artifacts** use inline styles and set their own fonts and size, so they look
+  the same in the chat, in Storybook and in a future headless screenshot. They
+  never import from `cards/` or the chat stylesheet. When a PNG render worker is
+  added, `artifacts/` moves into its own package.
 
 ## How the pieces connect
 
@@ -59,11 +77,17 @@ Not yet included: PNG rendering of artifacts, image compositing, auth (the
 user ID is fixed to `local-user`), and models other than Gemini (ADK JS has no
 built-in Claude or OpenAI support).
 
+## Storybook on GitHub Pages
+
+`.github/workflows/storybook.yml` builds Storybook and deploys it to GitHub
+Pages on every push to `main` (or when run by hand). Turn Pages on once under
+Settings → Pages → Source: **GitHub Actions**.
+
 ## Dependency notes
 
-- `@ag-ui/client` and `@ag-ui/core` are pinned to the version CopilotKit uses,
-  and `@copilotkit/runtime` is pointed at the app's zod 4, so there is one copy
-  of the AG-UI agent classes. Without this the runtime rejects `ADKJSAgent`.
+- `pnpm-workspace.yaml` pins `@ag-ui/client` and `@ag-ui/core` to the version
+  CopilotKit uses, and points `@copilotkit/runtime` at zod 4, so there is one
+  copy of the AG-UI agent classes. Without this the runtime rejects `ADKJSAgent`.
 - `hono` stays on 4.x because 5.x dropped the `hono/vercel` adapter.
 - `@google/adk` and `@ag-ui/adk-js` are listed in `serverExternalPackages`
   and must never be imported from client components.

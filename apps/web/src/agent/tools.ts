@@ -1,6 +1,6 @@
 import { FunctionTool } from "@google/adk";
 import { z } from "zod";
-import { type Draft, draftSchema, posterFields, posterSchema } from "@/schemas/poster";
+import { type Draft, draftSchema, posterFields, posterSchema } from "@repo/schemas";
 
 export const DRAFT_KEY = "draft";
 

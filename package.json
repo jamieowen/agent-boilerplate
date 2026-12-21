@@ -1,42 +1,16 @@
 {
   "name": "agent-boilerplate",
   "private": true,
-  "type": "module",
   "packageManager": "pnpm@10.28.0",
-  "engines": {
-    "node": ">=22.5"
-  },
+  "engines": { "node": ">=22.5" },
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "typecheck": "tsc --noEmit"
-  },
-  "dependencies": {
-    "@ag-ui/adk-js": "^0.0.1",
-    "@ag-ui/client": "1.0.5",
-    "@ag-ui/core": "1.0.5",
-    "@copilotkit/react-core": "^1.93.1",
-    "@copilotkit/runtime": "^1.93.1",
-    "@google/adk": "^2.7.0",
-    "hono": "^4.13.27",
-    "next": "^16.5.3",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "rxjs": "7.8.1",
-    "zod": "^4.6.7"
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "storybook": "turbo run dev --filter=storybook"
   },
   "devDependencies": {
-    "@types/node": "^26.6.12",
-    "@types/react": "^19.3.4",
-    "@types/react-dom": "^19.3.0",
+    "turbo": "^2.11.17",
     "typescript": "^7.1.2"
-  },
-  "pnpm": {
-    "overrides": {
-      "@ag-ui/client": "1.0.5",
-      "@ag-ui/core": "1.0.5",
-      "@copilotkit/runtime>zod": "$zod"
-    }
   }
 }

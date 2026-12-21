@@ -1,7 +1,7 @@
 import type { ComponentType } from "react";
 import type { z } from "zod";
 import { Poster } from "./Poster";
-import { posterSchema } from "@/schemas/poster";
+import { posterSchema } from "@repo/schemas";
 
 /** Every artifact component the agent may show, with the schema its props must satisfy. */
 export const registry = {

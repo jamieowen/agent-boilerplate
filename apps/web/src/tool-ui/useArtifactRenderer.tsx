@@ -1,8 +1,9 @@
 "use client";
 
 import { useRenderTool } from "@copilotkit/react-core/v2";
+import { registry, type ArtifactName } from "@repo/ui/artifacts";
+import { StatusCard } from "@repo/ui/cards";
 import { z } from "zod";
-import { registry, type ArtifactName } from "@/components/registry";
 
 type ArtifactResult =
   | { ok: true; component: ArtifactName; props: unknown }
@@ -17,18 +18,18 @@ function parseResult(result: unknown): ArtifactResult | undefined {
   }
 }
 
-/** Renders the result of the backend `create_artifact` tool from the component registry. */
-export function useArtifactCard() {
+/** Renders the result of the backend `create_artifact` tool from the artifact registry. */
+export function useArtifactRenderer() {
   useRenderTool({
     name: "create_artifact",
     parameters: z.object({ component: z.string() }),
     render: ({ status, result }) => {
-      if (status !== "complete") return <div className="card muted">Creating artifact…</div>;
+      if (status !== "complete") return <StatusCard>Creating artifact…</StatusCard>;
       const parsed = parseResult(result);
-      if (!parsed?.ok) return <div className="card muted">Artifact not ready yet.</div>;
+      if (!parsed?.ok) return <StatusCard>Artifact not ready yet.</StatusCard>;
       const entry = registry[parsed.component];
       const props = entry?.schema.safeParse(parsed.props);
-      if (!entry || !props?.success) return <div className="card muted">Unknown or invalid artifact.</div>;
+      if (!entry || !props?.success) return <StatusCard tone="error">Unknown or invalid artifact.</StatusCard>;
       const Component = entry.component;
       return <Component {...props.data} />;
     },

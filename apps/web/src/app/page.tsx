@@ -1,8 +1,8 @@
 "use client";
 
 import { CopilotChat, CopilotKitProvider, useAgent } from "@copilotkit/react-core/v2";
-import { useArtifactCard } from "@/cards/ArtifactCard";
-import { useAskChoice } from "@/cards/AskChoiceCard";
+import { useArtifactRenderer } from "@/tool-ui/useArtifactRenderer";
+import { useAskChoice } from "@/tool-ui/useAskChoice";
 
 function DraftPanel() {
   const { agent } = useAgent({ agentId: "assistant" });
@@ -28,7 +28,7 @@ function DraftPanel() {
 
 function Chat() {
   useAskChoice();
-  useArtifactCard();
+  useArtifactRenderer();
   return (
     <main className="layout">
       <CopilotChat agentId="assistant" labels={{ chatInputPlaceholder: "Describe your event…" }} />

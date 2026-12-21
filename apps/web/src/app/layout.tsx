@@ -1,4 +1,5 @@
 import "@copilotkit/react-core/v2/styles.css";
+import "@repo/ui/styles.css";
 import "./globals.css";
 
 export const metadata = { title: "Agent boilerplate" };

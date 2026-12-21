@@ -1,0 +1,10 @@
+/* Styles for tool-call cards. Artifact components use inline styles so they render
+   the same anywhere, including a headless screenshot. */
+.tool-card { border: 1px solid #e5e5e5; border-radius: 10px; padding: 12px 16px; margin: 8px 0; font-family: system-ui, sans-serif; }
+.tool-card-muted { color: #888; }
+.tool-card-error { color: #b42318; border-color: #f5c2bd; background: #fff6f5; }
+.tool-card-question { margin: 0 0 8px; font-weight: 600; }
+.tool-card-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.tool-card-options button { padding: 6px 14px; border-radius: 999px; border: 1px solid #ccc; background: #fff; cursor: pointer; font: inherit; }
+.tool-card-options button:disabled { cursor: default; opacity: 0.6; }
+.tool-card-options button.chosen { background: #111; color: #fff; opacity: 1; }

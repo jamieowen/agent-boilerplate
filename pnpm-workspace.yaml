@@ -1,0 +1,10 @@
+packages:
+  - apps/*
+  - packages/*
+
+# One copy of the AG-UI agent classes: CopilotKit pins @ag-ui/client 1.0.5, and its
+# runtime would otherwise get a zod-3 copy that rejects ADKJSAgent.
+overrides:
+  "@ag-ui/client": 1.0.5
+  "@ag-ui/core": 1.0.5
+  "@copilotkit/runtime>zod": ^4.6.7
