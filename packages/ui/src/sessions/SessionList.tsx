@@ -65,9 +65,9 @@ export function SessionList({ sessions, activeId, loading, onSelect, onNew, onDe
             <nav aria-label="Chats">
               {loading && sessions.length === 0 ? (
                 <SidebarMenu aria-busy="true">
-                  {Array.from({ length: 3 }, (_, i) => (
-                    <SidebarMenuItem key={i}>
-                      <SidebarMenuSkeleton />
+                  {["80%", "60%", "70%"].map((width) => (
+                    <SidebarMenuItem key={width}>
+                      <SidebarMenuSkeleton width={width} />
                     </SidebarMenuItem>
                   ))}
                 </SidebarMenu>

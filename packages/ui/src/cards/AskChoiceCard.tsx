@@ -35,7 +35,7 @@ export const askChoiceOptionVariants = cva("rounded-full", {
     state: {
       default: "",
       chosen: "disabled:opacity-100",
-      inactive: "text-muted-foreground",
+      inactive: "disabled:opacity-60",
     },
   },
   defaultVariants: { state: "default" },
