@@ -6,24 +6,36 @@
   "exports": {
     "./cards": "./src/cards/index.ts",
     "./artifacts": "./src/artifacts/index.ts",
+    "./sessions": "./src/sessions/index.ts",
     "./styles.css": "./src/styles.css",
-    "./sessions": "./src/sessions/index.ts"
+    "./globals.css": "./src/styles/globals.css",
+    "./lib/*": "./src/lib/*.ts",
+    "./hooks/*": "./src/hooks/*.ts",
+    "./components/ui/*": "./src/components/ui/*.tsx"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@repo/schemas": "workspace:*"
+    "@fontsource-variable/inter": "^5.3.2",
+    "@repo/schemas": "workspace:*",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.95.0",
+    "radix-ui": "^1.9.1",
+    "tailwind-merge": "^3.7.3",
+    "tailwindcss": "^4.3.5",
+    "tw-animate-css": "^1.5.0"
   },
   "peerDependencies": {
     "react": "^19.0.0"
   },
   "devDependencies": {
     "@repo/tsconfig": "workspace:*",
+    "@storybook/react-vite": "^11.1.0",
     "@types/react": "^19.3.4",
     "react": "^19.3.1",
-    "storybook": "^11.0.7",
-    "@storybook/react-vite": "^11.0.7",
+    "storybook": "^11.1.0",
     "typescript": "^7.1.2",
     "zod": "^4.6.7"
   }

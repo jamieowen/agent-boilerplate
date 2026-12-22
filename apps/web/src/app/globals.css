@@ -1,7 +1,8 @@
-html, body { margin: 0; height: 100%; font-family: system-ui, sans-serif; }
+@import "@repo/ui/globals.css";
+
 .layout { display: grid; grid-template-columns: 260px 1fr 280px; height: 100vh; }
-.sessions { border-right: 1px solid #e5e5e5; background: #fafafa; overflow: hidden; }
-.draft { border-left: 1px solid #e5e5e5; padding: 16px; overflow: auto; }
-.draft dt { font-size: 12px; text-transform: uppercase; color: #888; }
+.sessions { border-right: 1px solid var(--border); background: var(--sidebar); overflow: hidden; }
+.draft { border-left: 1px solid var(--border); padding: 16px; overflow: auto; }
+.draft dt { font-size: 12px; text-transform: uppercase; color: var(--muted-foreground); }
 .draft dd { margin: 0 0 12px; }
-.muted { color: #888; }
+.muted { color: var(--muted-foreground); }
