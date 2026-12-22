@@ -1,28 +1,24 @@
 import { ADKJSAgent } from "@ag-ui/adk-js";
-import {
-  CopilotRuntime,
-  InMemoryAgentRunner,
-  createCopilotEndpointSingleRoute,
-} from "@copilotkit/runtime/v2";
+import { CopilotRuntime, createCopilotEndpointSingleRoute } from "@copilotkit/runtime/v2";
 import { handle } from "hono/vercel";
 import { rootAgent } from "@/agent/agent";
-import { createSessionService } from "@/agent/sessions";
+import { APP_NAME, USER_ID, sessionService } from "@/agent/config";
+import { AdkSessionRunner } from "@/agent/runner";
 
 export const runtime = "nodejs";
 
 const agent = new ADKJSAgent({
-  appName: "agent_boilerplate",
-  sessionService: createSessionService(),
+  appName: APP_NAME,
+  sessionService,
   agent: rootAgent,
-  // TODO: take this from server-side auth once there is any.
-  userId: "local-user",
+  userId: USER_ID,
 });
 
 const copilotRuntime = new CopilotRuntime({
   agents: { assistant: agent },
-  runner: new InMemoryAgentRunner(),
-  // Single local user until auth exists; keep in step with ADKJSAgent's userId.
-  identifyUser: () => ({ id: "local-user", name: "Local user" }),
+  // Restores threads from saved ADK sessions when they aren't in memory.
+  runner: new AdkSessionRunner(),
+  identifyUser: () => ({ id: USER_ID, name: "Local user" }),
 });
 
 const app = createCopilotEndpointSingleRoute({
