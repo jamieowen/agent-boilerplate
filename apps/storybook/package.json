@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@copilotkit/react-core": "^1.93.1",
     "@repo/schemas": "workspace:*",
     "@repo/ui": "workspace:*",
     "react": "^19.3.1",

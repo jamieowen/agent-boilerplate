@@ -1,8 +1,8 @@
 "use client";
 
 import { useRenderTool } from "@copilotkit/react-core/v2";
-import { registry, type ArtifactName } from "@repo/ui/artifacts";
-import { StatusCard } from "@repo/ui/cards";
+import { registry, type ArtifactName } from "../artifacts";
+import { StatusCard } from "../cards";
 import { z } from "zod";
 
 type ArtifactResult =

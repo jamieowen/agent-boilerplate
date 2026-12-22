@@ -1,7 +1,7 @@
 "use client";
 
 import { useHumanInTheLoop } from "@copilotkit/react-core/v2";
-import { AskChoiceCard } from "@repo/ui/cards";
+import { AskChoiceCard } from "../cards";
 import { z } from "zod";
 
 const askChoiceArgs = z.object({
