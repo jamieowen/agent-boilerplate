@@ -6,6 +6,9 @@ const meta = {
   title: "Artifacts/Poster",
   component: Poster,
   args: posterFixtures.bold,
+  parameters: {
+    docs: { description: { component: "Artifacts ignore the theme: fixed colours and font, the same in light and dark mode." } },
+  },
 } satisfies Meta<typeof Poster>;
 
 export default meta;

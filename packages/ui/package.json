@@ -7,11 +7,12 @@
     "./cards": "./src/cards/index.ts",
     "./artifacts": "./src/artifacts/index.ts",
     "./sessions": "./src/sessions/index.ts",
-    "./styles.css": "./src/styles.css",
     "./globals.css": "./src/styles/globals.css",
     "./lib/*": "./src/lib/*.ts",
     "./hooks/*": "./src/hooks/*.ts",
-    "./components/ui/*": "./src/components/ui/*.tsx"
+    "./components/ui/*": "./src/components/ui/*.tsx",
+    "./draft": "./src/draft/index.ts",
+    "./theme": "./src/theme/index.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"

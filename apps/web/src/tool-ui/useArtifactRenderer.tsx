@@ -24,7 +24,7 @@ export function useArtifactRenderer() {
     name: "create_artifact",
     parameters: z.object({ component: z.string() }),
     render: ({ status, result }) => {
-      if (status !== "complete") return <StatusCard>Creating artifact…</StatusCard>;
+      if (status !== "complete") return <StatusCard tone="loading">Creating artifact…</StatusCard>;
       const parsed = parseResult(result);
       if (!parsed?.ok) return <StatusCard>Artifact not ready yet.</StatusCard>;
       const entry = registry[parsed.component];
