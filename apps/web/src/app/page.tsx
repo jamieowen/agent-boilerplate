@@ -1,35 +1,26 @@
 "use client";
 
 import { CopilotChat, CopilotKitProvider, useAgent } from "@copilotkit/react-core/v2";
+import { posterFields } from "@repo/schemas";
+import { ChatToolRenderers, messageViewSlot } from "@repo/ui/chat";
+import { DraftPanel } from "@repo/ui/draft";
+import { AppShell } from "@repo/ui/layout";
 import { SessionList } from "@repo/ui/sessions";
 import { useEffect, useRef } from "react";
+import { AppThemeToggle } from "@/components/ThemeProvider";
 import { useSessions } from "@/sessions/useSessions";
 import { useThreadId } from "@/sessions/useThreadId";
-import { useArtifactRenderer } from "@/tool-ui/useArtifactRenderer";
-import { useAskChoice } from "@/tool-ui/useAskChoice";
 
 const AGENT_ID = "assistant";
 
-function DraftPanel() {
+// CopilotKit's inspector: development only, and opt-in, because its bubble is fixed to the
+// top-right corner over the header. CopilotKit never shows it in production builds.
+const inspector = process.env.NODE_ENV !== "production" && process.env.NEXT_PUBLIC_COPILOTKIT_INSPECTOR === "true";
+
+function AgentDraftPanel() {
   const { agent } = useAgent({ agentId: AGENT_ID });
   const draft = (agent.state as { draft?: Record<string, string> } | undefined)?.draft ?? {};
-  return (
-    <aside className="draft">
-      <h3>Draft</h3>
-      {Object.keys(draft).length === 0 ? (
-        <p className="muted">Nothing captured yet.</p>
-      ) : (
-        <dl>
-          {Object.entries(draft).map(([k, v]) => (
-            <div key={k}>
-              <dt>{k}</dt>
-              <dd>{v}</dd>
-            </div>
-          ))}
-        </dl>
-      )}
-    </aside>
-  );
+  return <DraftPanel draft={draft} fields={posterFields} />;
 }
 
 /** Calls `onIdle` whenever an agent run finishes, so the sessions list picks up new chats and titles. */
@@ -43,8 +34,6 @@ function useOnRunFinished(onIdle: () => void) {
 }
 
 function App() {
-  useAskChoice();
-  useArtifactRenderer();
   const { threadId, setThreadId, newThread } = useThreadId();
   const { sessions, loading, refresh, remove } = useSessions();
   useOnRunFinished(refresh);
@@ -55,8 +44,9 @@ function App() {
   };
 
   return (
-    <main className="layout">
-      <aside className="sessions">
+    <AppShell
+      title="Poster assistant"
+      sidebar={
         <SessionList
           sessions={sessions}
           activeId={threadId}
@@ -65,20 +55,29 @@ function App() {
           onNew={newThread}
           onDelete={deleteSession}
         />
-      </aside>
-      {threadId ? (
-        <CopilotChat agentId={AGENT_ID} threadId={threadId} labels={{ chatInputPlaceholder: "Describe your event…" }} />
-      ) : (
-        <div />
+      }
+      aside={<AgentDraftPanel />}
+      asideTitle="Draft"
+      actions={<AppThemeToggle />}
+    >
+      {threadId && (
+        <CopilotChat
+          agentId={AGENT_ID}
+          threadId={threadId}
+          className="h-full"
+          labels={{ chatInputPlaceholder: "Describe your event…" }}
+          input={{ textArea: { "aria-label": "Message" } }}
+          messageView={messageViewSlot}
+        />
       )}
-      <DraftPanel />
-    </main>
+    </AppShell>
   );
 }
 
 export default function Page() {
   return (
-    <CopilotKitProvider runtimeUrl="/api/copilotkit">
+    <CopilotKitProvider runtimeUrl="/api/copilotkit" enableInspector={inspector}>
+      <ChatToolRenderers />
       <App />
     </CopilotKitProvider>
   );

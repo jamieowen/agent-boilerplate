@@ -1,3 +1,19 @@
+import { cva } from "class-variance-authority";
+import { Plus, Trash2 } from "lucide-react";
+import { Button } from "@repo/ui/components/ui/button";
+import {
+  SidebarContent,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuAction,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarMenuSkeleton,
+} from "@repo/ui/components/ui/sidebar";
+
 export interface SessionListItem {
   id: string;
   title: string;
@@ -14,6 +30,13 @@ export interface SessionListProps {
   onDelete?: (id: string) => void;
 }
 
+export const sessionTimeVariants = cva("text-xs tabular-nums", {
+  variants: {
+    tone: { default: "text-muted-foreground", active: "text-sidebar-accent-foreground/70" },
+  },
+  defaultVariants: { tone: "default" },
+});
+
 function formatTime(ms: number) {
   const date = new Date(ms);
   const sameDay = date.toDateString() === new Date().toDateString();
@@ -22,44 +45,70 @@ function formatTime(ms: number) {
     : date.toLocaleDateString(undefined, { day: "numeric", month: "short" });
 }
 
-/** Sidebar list of saved chats. Presentational: the app supplies data and actions. */
+/**
+ * The saved-chats part of the sidebar. Render it inside shadcn's `Sidebar` (and so inside
+ * `SidebarProvider`). Presentational: the app supplies data and actions.
+ */
 export function SessionList({ sessions, activeId, loading, onSelect, onNew, onDelete }: SessionListProps) {
   return (
-    <nav className="session-list" aria-label="Chats">
-      <button type="button" className="session-list-new" onClick={onNew}>
-        New chat
-      </button>
-      {loading && sessions.length === 0 ? (
-        <p className="session-list-empty">Loading…</p>
-      ) : sessions.length === 0 ? (
-        <p className="session-list-empty">No saved chats yet.</p>
-      ) : (
-        <ul>
-          {sessions.map((session) => (
-            <li key={session.id} className={session.id === activeId ? "active" : undefined}>
-              <button
-                type="button"
-                className="session-list-item"
-                aria-current={session.id === activeId ? "true" : undefined}
-                onClick={() => onSelect?.(session.id)}
-              >
-                <span className="session-list-title">{session.title}</span>
-                <span className="session-list-time">{formatTime(session.updatedAt)}</span>
-              </button>
-              {onDelete && (
-                <button
-                  type="button"
-                  className="session-list-delete"
-                  aria-label={`Delete ${session.title}`}
-                  onClick={() => onDelete(session.id)}
-                >
-                  ×
-                </button>
+    <>
+      <SidebarHeader>
+        <Button variant="outline" className="w-full justify-start" onClick={onNew}>
+          <Plus aria-hidden />
+          New chat
+        </Button>
+      </SidebarHeader>
+      <SidebarContent>
+        <SidebarGroup>
+          <SidebarGroupLabel>Chats</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <nav aria-label="Chats">
+              {loading && sessions.length === 0 ? (
+                <SidebarMenu aria-busy="true">
+                  {["80%", "60%", "70%"].map((width) => (
+                    <SidebarMenuItem key={width}>
+                      <SidebarMenuSkeleton width={width} />
+                    </SidebarMenuItem>
+                  ))}
+                </SidebarMenu>
+              ) : sessions.length === 0 ? (
+                <p className="px-2 py-1.5 text-sm text-muted-foreground">No saved chats yet.</p>
+              ) : (
+                <SidebarMenu>
+                  {sessions.map((session) => {
+                    const active = session.id === activeId;
+                    return (
+                      <SidebarMenuItem key={session.id}>
+                        <SidebarMenuButton
+                          isActive={active}
+                          aria-current={active ? "page" : undefined}
+                          className="h-auto flex-col items-start gap-0.5 py-2"
+                          onClick={() => onSelect?.(session.id)}
+                        >
+                          <span className="w-full truncate">{session.title}</span>
+                          <span className={sessionTimeVariants({ tone: active ? "active" : "default" })}>
+                            {formatTime(session.updatedAt)}
+                          </span>
+                        </SidebarMenuButton>
+                        {onDelete && (
+                          <SidebarMenuAction
+                            showOnHover
+                            aria-label={`Delete ${session.title}`}
+                            className="top-2.5"
+                            onClick={() => onDelete(session.id)}
+                          >
+                            <Trash2 aria-hidden />
+                          </SidebarMenuAction>
+                        )}
+                      </SidebarMenuItem>
+                    );
+                  })}
+                </SidebarMenu>
               )}
-            </li>
-          ))}
-        </ul>
-      )}
-    </nav>
+            </nav>
+          </SidebarGroupContent>
+        </SidebarGroup>
+      </SidebarContent>
+    </>
   );
 }

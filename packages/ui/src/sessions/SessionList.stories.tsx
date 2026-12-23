@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
+import { Sidebar, SidebarProvider } from "../components/ui/sidebar";
 import { SessionList } from "./SessionList";
 
 const now = Date.now();
@@ -15,7 +16,16 @@ const meta = {
   title: "Sessions/SessionList",
   component: SessionList,
   args: { sessions, activeId: "a", onSelect: fn(), onNew: fn(), onDelete: fn() },
-  decorators: [(Story) => <div style={{ width: 260, height: 360, border: "1px solid #eee" }}><Story /></div>],
+  parameters: { layout: "fullscreen" },
+  decorators: [
+    (Story) => (
+      <SidebarProvider className="min-h-[420px]">
+        <Sidebar collapsible="none" className="border-r">
+          <Story />
+        </Sidebar>
+      </SidebarProvider>
+    ),
+  ],
 } satisfies Meta<typeof SessionList>;
 
 export default meta;
@@ -24,3 +34,5 @@ type Story = StoryObj<typeof meta>;
 export const WithSessions: Story = {};
 export const Empty: Story = { args: { sessions: [], activeId: undefined } };
 export const Loading: Story = { args: { sessions: [], loading: true } };
+/** Without a delete handler there is no delete action. */
+export const ReadOnly: Story = { args: { onDelete: undefined } };

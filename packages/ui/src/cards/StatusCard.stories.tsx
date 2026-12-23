@@ -10,5 +10,6 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Muted: Story = {};
+export const Muted: Story = { args: { children: "Artifact not ready yet." } };
+export const Loading: Story = { args: { tone: "loading" } };
 export const Error: Story = { args: { tone: "error", children: "Unknown or invalid artifact." } };

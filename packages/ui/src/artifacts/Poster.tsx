@@ -1,19 +1,33 @@
+import { cva } from "class-variance-authority";
 import type { PosterProps } from "@repo/schemas";
+import { cn } from "@repo/ui/lib/utils";
 
-const styles: Record<PosterProps["style"], React.CSSProperties> = {
-  bold: { background: "#111", color: "#fff", fontWeight: 800 },
-  minimal: { background: "#fafafa", color: "#222", border: "1px solid #ddd" },
-  playful: { background: "linear-gradient(135deg,#ffd6e8,#c9e7ff)", color: "#3a2a5d" },
-};
+/*
+ * Artifacts are pixel-stable: fixed colours and font, no theme tokens and no `dark:` classes,
+ * so a poster looks the same in light and dark mode and in a future headless export.
+ */
+export const posterVariants = cva(
+  "flex aspect-[3/4] w-[360px] flex-col justify-between rounded-xl p-8 [font-family:system-ui,-apple-system,'Segoe_UI',sans-serif]",
+  {
+    variants: {
+      style: {
+        bold: "bg-[#111] font-extrabold text-white",
+        minimal: "border border-[#ddd] bg-[#fafafa] text-[#222]",
+        playful: "bg-linear-135 from-[#ffd6e8] to-[#c9e7ff] text-[#3a2a5d]",
+      },
+    },
+    defaultVariants: { style: "minimal" },
+  },
+);
 
-export function Poster(props: PosterProps) {
+export function Poster({ className, ...props }: PosterProps & { className?: string }) {
   return (
-    <div style={{ fontFamily: "system-ui, -apple-system, \"Segoe UI\", sans-serif", ...styles[props.style], padding: 32, borderRadius: 12, width: 360, aspectRatio: "3 / 4", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+    <div className={cn(posterVariants({ style: props.style }), className)}>
       <div>
-        <h2 style={{ fontSize: 36, lineHeight: 1.05, margin: 0 }}>{props.title}</h2>
-        <p style={{ fontSize: 18, opacity: 0.8 }}>{props.subtitle}</p>
+        <h2 className="m-0 text-4xl leading-[1.05] font-bold">{props.title}</h2>
+        <p className="mt-4 text-lg opacity-80">{props.subtitle}</p>
       </div>
-      <div style={{ fontSize: 16 }}>
+      <div className="text-base">
         <div>{props.date}</div>
         <div>{props.location}</div>
       </div>
