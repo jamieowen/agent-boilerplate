@@ -9,6 +9,8 @@ import { SessionList } from "../sessions";
 import { messageViewSlot } from "../chat";
 import { withCopilotKit } from "../storybook/withCopilotKit";
 import { ThemeToggle } from "../theme";
+import { ArtifactPanel, ArtifactProvider } from "../artifacts";
+import { fixtureArtifactClient } from "../fixtures/artifacts";
 import { AppShell } from "./AppShell";
 
 const now = Date.now();
@@ -43,5 +45,19 @@ export const EmptyChat: Story = {
   args: {
     aside: <DraftPanel draft={{}} fields={posterFields} />,
     children: <CopilotChatView className="h-full" messageView={messageViewSlot} messages={[]} isRunning={false} />,
+  },
+};
+/** An artifact open beside the chat takes the Draft panel's place. */
+export const SplitView: Story = {
+  decorators: [
+    (Story) => (
+      <ArtifactProvider client={fixtureArtifactClient} defaultOpened={{ id: "app", mode: "split" }}>
+        <Story />
+      </ArtifactProvider>
+    ),
+  ],
+  args: {
+    panel: <ArtifactPanel />,
+    children: <CopilotChatView className="h-full" messageView={messageViewSlot} messages={conversations.withApp} isRunning={false} />,
   },
 };

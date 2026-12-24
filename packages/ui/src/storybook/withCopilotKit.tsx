@@ -1,6 +1,8 @@
 import { CopilotChatConfigurationProvider, CopilotKitProvider } from "@copilotkit/react-core/v2";
 import type { Decorator } from "@storybook/react-vite";
+import { ArtifactProvider } from "../artifacts";
 import { ChatToolRenderers } from "../chat";
+import { fixtureArtifactClient } from "../fixtures/artifacts";
 
 /*
  * Chat stories render CopilotKit's real components with fixed messages and no backend.
@@ -35,14 +37,16 @@ function installRuntimeStub() {
   };
 }
 
-/** Wraps a story in CopilotKit with our tool-call renderers registered. */
+/** Wraps a story in CopilotKit with our tool-call renderers registered and fixed artifacts. */
 export const withCopilotKit: Decorator = (Story) => {
   installRuntimeStub();
   return (
     <CopilotKitProvider runtimeUrl={STUB_URL} enableInspector={false}>
       <CopilotChatConfigurationProvider agentId={STORY_AGENT_ID} threadId="storybook" labels={{ chatInputPlaceholder: "Describe your event…" }}>
         <ChatToolRenderers />
-        <Story />
+        <ArtifactProvider client={fixtureArtifactClient}>
+          <Story />
+        </ArtifactProvider>
       </CopilotChatConfigurationProvider>
     </CopilotKitProvider>
   );
