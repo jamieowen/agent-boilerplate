@@ -1,8 +1,7 @@
 import { FunctionTool } from "@google/adk";
 import { z } from "zod";
 import { type Draft, draftSchema, posterFields, posterSchema } from "@repo/schemas";
-
-export const DRAFT_KEY = "draft";
+import { DRAFT_KEY } from "./draft";
 
 const fieldName = z.enum(posterFields as [string, ...string[]]);
 
