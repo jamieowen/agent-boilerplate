@@ -1,13 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { posterFixtures } from "../fixtures/poster";
+import { posterFixtures } from "../../fixtures/poster";
 import { Poster } from "./Poster";
 
 const meta = {
-  title: "Artifacts/Poster",
+  title: "Artifacts/Runtime components/Poster",
   component: Poster,
   args: posterFixtures.bold,
   parameters: {
-    docs: { description: { component: "Artifacts ignore the theme: fixed colours and font, the same in light and dark mode." } },
+    docs: { description: { component: "Runtime components ignore the theme: fixed colours and font, the same in light and dark mode." } },
   },
 } satisfies Meta<typeof Poster>;
 

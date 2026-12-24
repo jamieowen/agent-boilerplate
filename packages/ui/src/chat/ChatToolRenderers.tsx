@@ -1,11 +1,10 @@
 "use client";
 
-import { useArtifactRenderer } from "./useArtifactRenderer";
+import { ArtifactToolRenderers } from "./ArtifactToolRenderers";
 import { useAskChoice } from "./useAskChoice";
 
-/** Registers the ask_choice card and the artifact renderer with CopilotKit. Renders nothing. */
+/** Registers the ask_choice card and the artifact renderers with CopilotKit. Shows nothing itself. */
 export function ChatToolRenderers() {
   useAskChoice();
-  useArtifactRenderer();
-  return null;
+  return <ArtifactToolRenderers />;
 }

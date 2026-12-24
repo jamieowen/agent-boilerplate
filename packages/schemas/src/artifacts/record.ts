@@ -34,7 +34,14 @@ export type JobProgress = NonNullable<ArtifactSnapshot["job"]>;
 
 /** What the create and update tools return to the model, and the chat reads the ID from. */
 export const artifactToolResultSchema = z.discriminatedUnion("ok", [
-  z.object({ ok: z.literal(true), id: z.string(), type: z.enum(artifactTypeNames), status: z.string() }),
+  z.object({
+    ok: z.literal(true),
+    id: z.string(),
+    type: z.enum(artifactTypeNames),
+    status: z.string(),
+    /** The revision this call makes, so its message can follow that build and no later one. */
+    revision: z.number(),
+  }),
   z.object({ ok: z.literal(false), error: z.string(), missing: z.array(z.string()).optional() }),
 ]);
 export type ArtifactToolResult = z.infer<typeof artifactToolResultSchema>;
