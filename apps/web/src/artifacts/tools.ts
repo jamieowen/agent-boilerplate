@@ -17,7 +17,13 @@ function scopeOf(context: Context | undefined) {
   return chatScope(context.session.id);
 }
 
-const toResult = ({ id, type, status }: ArtifactRecord): ArtifactToolResult => ({ ok: true, id, type, status });
+const toResult = ({ id, type, status, revision }: ArtifactRecord): ArtifactToolResult => ({
+  ok: true,
+  id,
+  type,
+  status,
+  revision: status === "creating" ? revision + 1 : revision,
+});
 
 /** One tool per recipe, so the model gets each recipe's exact parameters. */
 function createTool(recipe: AnyRecipe) {

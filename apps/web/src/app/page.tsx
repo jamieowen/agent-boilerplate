@@ -2,11 +2,13 @@
 
 import { CopilotChat, CopilotKitProvider, useAgent } from "@copilotkit/react-core/v2";
 import { posterFields } from "@repo/schemas";
+import { ArtifactPanel, ArtifactProvider, useArtifactViewer } from "@repo/ui/artifacts";
 import { ChatToolRenderers, messageViewSlot } from "@repo/ui/chat";
 import { DraftPanel } from "@repo/ui/draft";
 import { AppShell } from "@repo/ui/layout";
 import { SessionList } from "@repo/ui/sessions";
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
+import { createArtifactClient } from "@/artifacts/client";
 import { AppThemeToggle } from "@/components/ThemeProvider";
 import { useSessions } from "@/sessions/useSessions";
 import { useThreadId } from "@/sessions/useThreadId";
@@ -34,7 +36,17 @@ function useOnRunFinished(onIdle: () => void) {
 }
 
 function App() {
-  const { threadId, setThreadId, newThread } = useThreadId();
+  const thread = useThreadId();
+  const client = useMemo(() => createArtifactClient(thread.threadId ?? ""), [thread.threadId]);
+  return (
+    <ArtifactProvider client={client}>
+      <ChatPage {...thread} />
+    </ArtifactProvider>
+  );
+}
+
+function ChatPage({ threadId, setThreadId, newThread }: ReturnType<typeof useThreadId>) {
+  const { opened } = useArtifactViewer();
   const { sessions, loading, refresh, remove } = useSessions();
   useOnRunFinished(refresh);
 
@@ -58,6 +70,7 @@ function App() {
       }
       aside={<AgentDraftPanel />}
       asideTitle="Draft"
+      panel={opened?.mode === "split" ? <ArtifactPanel /> : undefined}
       actions={<AppThemeToggle />}
     >
       {threadId && (

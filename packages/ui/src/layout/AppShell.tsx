@@ -5,6 +5,7 @@ import { Button } from "@repo/ui/components/ui/button";
 import { Separator } from "@repo/ui/components/ui/separator";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@repo/ui/components/ui/sheet";
 import { Sidebar, SidebarInset, SidebarProvider, SidebarTrigger } from "@repo/ui/components/ui/sidebar";
+import { cn } from "@repo/ui/lib/utils";
 
 export interface AppShellProps {
   title: string;
@@ -13,6 +14,12 @@ export interface AppShellProps {
   /** Right-hand panel, such as DraftPanel: a column from 1280px, a slide-over below. */
   aside?: React.ReactNode;
   asideTitle?: string;
+  /**
+   * Content open beside the main area, such as ArtifactPanel, for windows from 1024px. While set it
+   * takes the right-hand panel's place, which stays reachable from the header.
+   */
+  panel?: React.ReactNode;
+  panelTitle?: string;
   /** Extra header controls, such as ThemeToggle. */
   actions?: React.ReactNode;
   /** The main area, usually the chat. It gets the full remaining height and must scroll itself. */
@@ -24,7 +31,7 @@ export interface AppShellProps {
  * The page frame: sidebar, header, main area and right panel. Fixed to the window (h-dvh) with
  * min-h-0 down the tree, so only the main area's own scroller moves and a chat input stays put.
  */
-export function AppShell({ title, sidebar, aside, asideTitle = "Details", actions, children, defaultSidebarOpen = true }: AppShellProps) {
+export function AppShell({ title, sidebar, aside, asideTitle = "Details", panel, panelTitle = "Artifact", actions, children, defaultSidebarOpen = true }: AppShellProps) {
   return (
     <SidebarProvider defaultOpen={defaultSidebarOpen} className="h-dvh min-h-0 overflow-hidden">
       <Sidebar>{sidebar}</Sidebar>
@@ -37,7 +44,7 @@ export function AppShell({ title, sidebar, aside, asideTitle = "Details", action
             {aside && (
               <Sheet>
                 <SheetTrigger asChild>
-                  <Button variant="ghost" size="icon" className="xl:hidden" aria-label={`Show ${asideTitle.toLowerCase()}`}>
+                  <Button variant="ghost" size="icon" className={cn(!panel && "xl:hidden")} aria-label={`Show ${asideTitle.toLowerCase()}`}>
                     <PanelRight aria-hidden />
                   </Button>
                 </SheetTrigger>
@@ -56,7 +63,12 @@ export function AppShell({ title, sidebar, aside, asideTitle = "Details", action
         </header>
         <div className="flex min-h-0 flex-1">
           <div className="min-h-0 min-w-0 flex-1">{children}</div>
-          {aside && <aside className="hidden w-72 shrink-0 overflow-y-auto border-l xl:block">{aside}</aside>}
+          {panel && (
+            <section aria-label={panelTitle} className="hidden min-h-0 w-1/2 shrink-0 border-l lg:block xl:w-3/5">
+              {panel}
+            </section>
+          )}
+          {aside && !panel && <aside className="hidden w-72 shrink-0 overflow-y-auto border-l xl:block">{aside}</aside>}
         </div>
       </SidebarInset>
     </SidebarProvider>
