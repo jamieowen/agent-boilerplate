@@ -1,4 +1,8 @@
-// Artifact components: static, self-contained and pixel-stable, because they are also
-// what a future headless renderer will screenshot. Never import from ../cards or chat styles.
-export { Poster } from "./Poster";
-export { registry, type ArtifactName } from "./registry";
+export { ArtifactProvider, useArtifact, useArtifactClient, useArtifactViewer, type ArtifactProviderProps } from "./ArtifactProvider";
+export { ArtifactInline } from "./ArtifactInline";
+export { ArtifactUpdateNote } from "./ArtifactUpdateNote";
+export { ArtifactPanel } from "./ArtifactPanel";
+export type { ArtifactClient, ArtifactState } from "./client";
+export { artifactViews } from "./types";
+export { defineArtifactView, type ArtifactPreviewProps, type ArtifactView, type OpenMode } from "./view";
+export { Poster, runtimeComponents } from "./runtime-components";

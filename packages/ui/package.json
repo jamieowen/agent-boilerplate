@@ -8,6 +8,7 @@
     "./artifacts": "./src/artifacts/index.ts",
     "./sessions": "./src/sessions/index.ts",
     "./globals.css": "./src/styles/globals.css",
+    "./lib/markdown": "./src/lib/markdown.tsx",
     "./lib/*": "./src/lib/*.ts",
     "./hooks/*": "./src/hooks/*.ts",
     "./components/ui/*": "./src/components/ui/*.tsx",

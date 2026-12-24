@@ -6,7 +6,7 @@ import { Button } from "@repo/ui/components/ui/button";
 import { cn } from "@repo/ui/lib/utils";
 
 /*
- * Code in assistant messages. CopilotKit 1.93's markdown renderer (streamdown 1.6) decides
+ * Code in rendered markdown: assistant messages and document artifacts. CopilotKit 1.93's markdown renderer (streamdown 1.6) decides
  * "inline or block" by whether the code's start and end are on the same line, and in practice
  * renders every fenced block as inline code, with its line breaks collapsed. These replace its
  * `pre` and `code` elements: blocks keep their lines and get a copy button, inline code is a
@@ -64,9 +64,3 @@ function Code({ className, node: _node, ...props }: ElementProps<"code">) {
 }
 
 export const markdownComponents = { pre: CodeBlock, code: Code };
-
-/** Props for CopilotChatAssistantMessage. */
-export const assistantMessageSlot = { markdownRenderer: { components: markdownComponents } };
-
-/** Pass to CopilotChat / CopilotChatView as `messageView`. */
-export const messageViewSlot = { assistantMessage: assistantMessageSlot };

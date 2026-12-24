@@ -3,7 +3,7 @@ import type { PosterProps } from "@repo/schemas";
 import { cn } from "@repo/ui/lib/utils";
 
 /*
- * Artifacts are pixel-stable: fixed colours and font, no theme tokens and no `dark:` classes,
+ * Runtime components are pixel-stable: fixed colours and font, no theme tokens and no `dark:` classes,
  * so a poster looks the same in light and dark mode and in a future headless export.
  */
 export const posterVariants = cva(
